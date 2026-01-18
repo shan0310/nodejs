@@ -1,3 +1,34 @@
-const {v4: uuidv4 } = require('uuid');
-//import {v4 as uuidv4 } from 'uuid';
-console.log(uuidv4());
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+const customers = [
+    {
+        "name": "Caleb",
+        "industry": "music"
+    },
+    {
+        "name": "Joeh",
+        "industry": "Information Technology"
+    },
+    {
+        "name": "Sal",
+        "industry": "Sport medicine"
+    }
+];
+
+app.get('/', (req, res) => {
+    res.send("Hello world!!!");
+});
+
+app.get('/api/customers', (req, res) => {
+    res.send({"customers": customers});
+});
+
+app.post('/', (req, res) => {
+    res.send('This is a post request!!!');
+});
+
+app.listen(PORT, () => {
+    console.log('App listening on port ' + PORT);
+});
